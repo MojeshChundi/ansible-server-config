@@ -1,0 +1,36 @@
+---
+- name: Update system packages
+  apt:
+    update_cache: yes
+    upgrade: dist
+    autoremove: yes
+    autoclean: yes
+  when: ansible_os_family == "Debian"
+
+- name: Install common packages
+  apt:
+    name:
+      - curl
+      - wget
+      - git
+      - vim
+      - htop
+      - net-tools
+      - ufw
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Configure firewall
+  ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop:
+    - "22"
+  when: ufw_enabled | default(true)
+
+- name: Enable firewall
+  ufw:
+    state: enabled
+  when: ufw_enabled | default(true)
+

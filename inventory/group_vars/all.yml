@@ -1,0 +1,34 @@
+---
+# Global variables for all hosts
+
+# Application settings
+app_name: myapp
+app_version: "1.0.0"
+app_port: 5000
+
+# Domain settings
+domain: example.com
+ssl_email: admin@example.com
+
+# System settings
+timezone: UTC
+ntp_servers:
+  - 0.pool.ntp.org
+  - 1.pool.ntp.org
+
+# User management
+admin_users:
+  - name: admin
+    groups: sudo
+    shell: /bin/bash
+
+# Security settings
+fail2ban_enabled: true
+ufw_enabled: true
+automatic_updates: true
+
+# Monitoring
+monitoring_enabled: true
+prometheus_port: 9090
+grafana_port: 3000
+
